@@ -1,14 +1,22 @@
 # SDPDN CKAN API Wrapper
 
 Wrapper **read-only** atas CKAN datastore → format SDPDN untuk SPLP.
+Database menggunakan **SQLite** (file lokal ringan, tanpa server database eksternal).
 
-## Setup
+## Setup Lokal
 ```bash
 npm install
-cp .env.example .env          # isi DATABASE_URL, SPLP_JWT_SECRET, ADMIN_API_KEY, dll.
-npx prisma migrate dev --name init
+cp .env.example .env          # DATABASE_URL="file:../data/sdpdn.db"
+npx prisma db push            # otomatis membuat database SQLite dan tabel
 npm run seed                  # opsional: data contoh (verifikasi kode urusan!)
 npm run dev                   # http://localhost:3000/docs
+```
+
+## Jalankan dengan Docker (Persistent Data)
+Data SQLite tersimpan otomatis di folder `./data` pada host server (tidak akan hilang saat container di-restart/rebuild):
+```bash
+docker compose up -d --build
+docker compose logs -f
 ```
 
 ## Endpoint

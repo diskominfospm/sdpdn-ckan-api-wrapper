@@ -40,7 +40,10 @@ RUN apk add --no-cache openssl tzdata
 ENV TZ=Asia/Jakarta
 ENV NODE_ENV=production
 
-# Buat folder & atur kepemilikan user non-root (standar keamanan produksi)
+# Siapkan direktori data untuk SQLite & atur kepemilikan user node
+RUN mkdir -p /app/data && chown -R node:node /app/data
+
+# Atur kepemilikan user non-root (standar keamanan produksi)
 USER node
 
 # Salin dependencies produksi & Prisma Client dari builder
@@ -56,5 +59,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://localhost:3000/health || exit 1
 
-# Jalankan server produksi
-CMD ["node", "dist/src/server.js"]
+# Otomatis pastikan skema database SQLite siap, lalu jalankan server
+CMD ["sh", "-c", "npx prisma db push --skip-generate && node dist/src/server.js"]

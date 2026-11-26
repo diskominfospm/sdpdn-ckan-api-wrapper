@@ -6,13 +6,14 @@ services:
     container_name: sdpdn-ckan-api-wrapper
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${PORT:-3000}:3000"
-    extra_hosts:
-      - "opendata.muaraenimkab.go.id:host-gateway"
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
     env_file:
       - .env
     environment:
       - NODE_ENV=production
+      - DATABASE_URL=file:/app/data/sdpdn.db
     logging:
       driver: "json-file"
       options:

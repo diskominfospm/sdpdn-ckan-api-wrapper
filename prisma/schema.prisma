@@ -1,5 +1,5 @@
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -13,30 +13,30 @@ model DatasetMapping {
   id Int @id @default(autoincrement())
 
   // ---------- MANDATORY ----------
-  ckanResourceId   String @unique @map("ckan_resource_id") @db.VarChar(100)
-  namaData         String @map("nama_data") @db.VarChar(255)
+  ckanResourceId   String @unique @map("ckan_resource_id")
+  namaData         String @map("nama_data")
   tahun            Int
-  kodeUrusan       String @map("kode_urusan") @db.VarChar(20)
-  namaUrusan       String @map("nama_urusan") @db.VarChar(255)
-  kodeBidangUrusan String @map("kode_bidang_urusan") @db.VarChar(20)
-  namaBidangUrusan String @map("nama_bidang_urusan") @db.VarChar(255)
+  kodeUrusan       String @map("kode_urusan")
+  namaUrusan       String @map("nama_urusan")
+  kodeBidangUrusan String @map("kode_bidang_urusan")
+  namaBidangUrusan String @map("nama_bidang_urusan")
 
   // ---------- OPTIONAL ----------
-  ckanPackageId      String?   @map("ckan_package_id") @db.VarChar(100)
-  namaIndikator      String?   @map("nama_indikator") @db.VarChar(255)
-  sumberReferensi    String?   @map("sumber_referensi") @db.VarChar(255)
-  kodeProdusenData   String?   @map("kode_produsen_data") @db.VarChar(50)
-  jadwalRelease      String?   @map("jadwal_release") @db.VarChar(100)
-  jadwalPemutakhiran String?   @map("jadwal_pemutakhiran") @db.VarChar(100)
-  jenisData          String?   @map("jenis_data") @db.VarChar(100)
-  kodeStandardData   String?   @map("kode_standard_data") @db.VarChar(100)
-  klasifikasiData    String?   @map("klasifikasi_data") @db.VarChar(50)
-  satuan             String?   @db.VarChar(50)
-  kategoriRad        String?   @map("kategori_rad") @db.VarChar(100)
-  statusPrioritas    String?   @map("status_prioritas") @db.VarChar(100)
-  tanggalData        DateTime? @map("tanggal_data") @db.Date
+  ckanPackageId      String?   @map("ckan_package_id")
+  namaIndikator      String?   @map("nama_indikator")
+  sumberReferensi    String?   @map("sumber_referensi")
+  kodeProdusenData   String?   @map("kode_produsen_data")
+  jadwalRelease      String?   @map("jadwal_release")
+  jadwalPemutakhiran String?   @map("jadwal_pemutakhiran")
+  jenisData          String?   @map("jenis_data")
+  kodeStandardData   String?   @map("kode_standard_data")
+  klasifikasiData    String?   @map("klasifikasi_data")
+  satuan             String?
+  kategoriRad        String?   @map("kategori_rad")
+  statusPrioritas    String?   @map("status_prioritas")
+  tanggalData        DateTime? @map("tanggal_data")
   /// Jika null -> otomatis {WRAPPER_PUBLIC_URL}/api/v1/datalist/detail/?id={id}
-  endpointUrl        String?   @map("endpoint_url") @db.VarChar(500)
+  endpointUrl        String?   @map("endpoint_url")
   /// Override opsional skema field: { "kecamatan": { "data_type": "string", "length": 100, "klasifikasi_data": "terbuka" } }
   fieldOverrides     Json?     @map("field_overrides")
 
